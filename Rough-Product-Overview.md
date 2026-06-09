@@ -1,472 +1,522 @@
 # EPWR Case Management Tool
 
-## Initial Product Discovery and PRD Draft
+## Initial PRD
 
-Prepared from observation notes taken on May 21, 2026, EPWR intake materials, the de-identified 2026 workbook, and follow-up clarifications.
-
-This document is designed to be a readable product brief. Detailed evidence, unresolved questions, and provisional data-model ideas are included in the appendices so they remain available without overwhelming the main narrative.
+Prepared from observation notes taken on May 21, 2026 and follow-up review of EPWR intake materials.
 
 ## 1. Project Context
 
-EPWR has asked Civic Tech WR to help replace a manual case-management workflow that currently depends on copying and pasting information across email, spreadsheets, documents, folders, and calendars.
+EPWR has asked Civic Tech WR to help replace a manual workflow that currently depends on copying and pasting information across spreadsheets, email, and supporting documents. The goal is not just to save time. EPWR also needs a clearer case-management process that:
 
-EPWR needs a tool that:
-
-- keeps staff in the same working context as much as possible
-- reduces duplicate entry and existing failure points
-- makes the stages clients move through clearer
-- supports both short-term contacts and longer-term case work
-- captures information consistently enough to support service delivery and reporting
-- produces aggregate statistics that demonstrate impact and support funding
-- provides a place for documentation and playbooks
+- keeps staff in one working context as much as possible
+- reduces duplicate entry and missed follow-ups
+- supports short-term and ongoing case work
+- captures information in a more consistent way
+- produces aggregate statistics EPWR can use for reporting and funding
 
 ## 2. Problem Statement
 
-EPWR's current process has more structure than the tools make visible. Staff use scripts, intake guidance, spreadsheet tabs, a shared inbox, and a calendar to manage the work, but much of the workflow depends on manual copying, moving records between tabs, and remembering what each spreadsheet location represents.
-
-This creates several problems:
+EPWR currently handles intake and case management through a shared inbox, voicemail-to-email messages, Google forms/docs, a centralized spreadsheet workbook, calendars, and manual note-taking. Their process has more structure than the tools make visible, but the structure is implemented through manual movement between tabs and documents. This creates several problems:
 
 - information is copied manually between systems
 - staff need to switch between multiple tools and tabs
-- a contact's status is often implied by where their record lives
-- incoming communications related to existing cases do not have a clearly documented routing process
-- important information is stored in free text or inconsistent shorthand
-- it is difficult to understand process bottlenecks, response times, workload, and outcomes
-- reporting depends on manually reconciling inconsistently structured information
+- some fields are inconsistently represented after they are captured
+- the status of a client depends on where the record lives in the workbook, rather than a clear lifecycle state
+- it is hard to summarize process bottlenecks, response times, and outcomes
+- reporting depends on data that may be incomplete or not standardized
 
-## 3. Current Workflow
+## 3. What We Observed
 
 ### Intake sources
 
-EPWR receives contacts through:
+- Centralized intake line receives voicemails through VOIP.ms.
+- VOIP.ms transcribes voicemail and sends it to the shared email inbox.
+- Staff manually paste message details and phone numbers into the centralized workbook.
+- Calls from social workers are also added manually.
+- Other contact sources include direct email, live drop-in, and partner organizations.
 
-- voicemail transcribed and emailed by VOIP.ms
-- direct email
-- social workers and community organizations calling on behalf of tenants
-- live drop-in support
-- partner organizations and community locations
-- bulk or building-level tenant-organizing matters
+### Information captured at intake
 
-### Intake and assessment
+- Name, if provided
+- Caller ID
+- Message or transcript
+- Phone number, if available
+- Contact method
+- Initial point of contact
+- Email consent
+- Verbal consent
+- Accessibility needs
+- Household composition
+- Notice or hearing information, if known
 
-1. Staff review transcribed voicemails and other messages in the shared EPWR inbox.
-2. If the message relates to a new contact, staff contact the person back and complete an intake form.
-3. The contact moves from `Incoming` to `Contact Tracking`.
-4. While the contact is in `Contact Tracking`, staff assess whether the support will remain short-term or become a longer-term case.
+### Intake processing
 
-### Short-term and longer-term support
+- Shared inbox contains more than just intakes.
+- Staff add relevant voicemail/email items to `Incoming` after confirming the person is not already a current case.
+- Messages are intentionally marked as read only after the intake is filled out.
+- Follow-up calls are used to gather missing information using an intake script, voicemail script, checklist, and question-positioning guidance.
+- The intake process is partly standardized, but still manually executed across inboxes, spreadsheets, scripts, and calendars.
 
-- If support remains short-term, the contact stays in `Contact Tracking` until that support concludes.
-- If longer-term support is needed and EPWR has capacity, the contact moves directly to `Ongoing cases` and is assigned to a social worker.
-- If longer-term support is needed and EPWR does not have capacity, the contact moves to `Waitlist`.
-- When capacity becomes available, a waitlisted case moves to `Ongoing cases` and is assigned to a social worker.
-- If a waitlisted matter resolves before becoming ongoing, it moves to `Closed Cases`.
-- Some clients return to EPWR after earlier support or a previously closed case.
+### Case progression
 
-### Current-state workflow map
-
-```text
-New voicemail, email, call, referral, or drop-in
-                    |
-                    v
-Check whether it relates to a current case
-          |                         |
-          | no                      | yes
-          v                         v
-Incoming / callback / intake        Route to existing case
-          |                         Exact process needs validation
-          v
-Contact Tracking
-Assessment and short-term support
-          |
-          +---------------------+----------------------+
-          |                     |                      |
-          v                     v                      v
-Remains short-term       Long-term support       Long-term support
-          |              No capacity             Capacity available
-          v                     |                      |
-Support concludes               v                      v
-Closing method             Waitlist                Ongoing case
-needs validation                |                   Assigned worker
-                                v
-                           Ongoing case
-                           Assigned worker
-```
-
-### Product interpretation
-
-The spreadsheet tabs contain useful workflow distinctions, but they are also workarounds for the limitations of spreadsheets. The new product should preserve the actual operating logic without reproducing the tabs as disconnected storage areas.
-
-The future product should use:
-
-- one connected client/contact/case history
-- explicit lifecycle stages
-- filtered workflow views
-- visible transition history
-- a clear capacity-based waitlist
-
-## 4. What We Observed
-
-### Intake practices
-
-- EPWR has an intake script, voicemail script, intake checklist, and question-positioning guidance.
-- Intake questions cover notices received, the tenant's situation, contact information, housing details, landlord/property manager, email consent, accessibility needs, and household composition.
-- Demographic questions are framed as optional and self-identified.
-- Guidance states that identifying information is removed before demographic information is shared with the Region of Waterloo.
-- The verbal-consent wording is still in progress.
+- `Incoming` is the working queue for new voicemail/email items.
+- Monthly `Contact Tracking` tabs are used for short-term support, early follow-up, out-of-scope contacts, and contacts that have not become longer-term cases.
+- Contacts that need longer-term support move out of `Contact Tracking` into `Waitlist` or `Ongoing cases`.
+- Waitlist cases can move to `Ongoing cases` or to `Closed Cases` if they resolve before becoming active.
+- Ongoing cases move to `Closed Cases` when active support ends.
+- Some intakes are bulk intakes tied to whole-building issues and tenant organizing.
+- These spreadsheet tabs are current workflow containers, not necessarily the right product language for the future tool.
 
 ### Ongoing case work
 
-- Ongoing work may include eviction notices, preventative support, systems navigation, partner referrals, crisis cleaning, hearing preparation, room booking, and adjournment coordination.
-- Hearing dates often determine urgency more strongly than the explicit priority field.
-- Hearing dates are recorded in both the workbook and the Eviction Prevention WR calendar.
-- Capacity is tracked manually.
-- The intended maximum is 12 cases and 2 complex cases, although workers may communicate when they have more capacity.
+- Ongoing cases may involve eviction notices, legal information, partner referrals, crisis cleaning, hearing preparation, room booking, and adjournment coordination.
+- Hearing dates often determine urgency more than the explicit priority field.
+- Hearing dates are added to both the workbook and the Eviction Prevention WR calendar when known.
+- Capacity tracking is currently managed manually.
+- Some clients re-enter the system after a case has previously closed.
+- EPWR has specialized playbooks, including a sheriff-calls workflow that helps staff distinguish LTB notices/orders, actual sheriff enforcement, landlord letters, and related urgent situations.
 
-### Third-party callers and referrals
+### Reporting needs
 
-- Social workers and community organizations sometimes contact EPWR on behalf of tenants.
-- The spreadsheets do not have dedicated fields for a third-party caller or referring contact.
-- Third-party information is stored inconsistently in names, contact information, transcripts, notes, referral text, or unrelated fields.
-- The existing materials do not clearly define what EPWR can record, discuss, or share before obtaining consent directly from the tenant.
+- EPWR wants to be able to easily create reports on their impact, which will help them secure more funding for the important work they do.
+- They would like a place to put documentation and playbooks for common case patterns.
+- Intake guidance already frames some demographic data collection as optional, self-identified, de-identified for reporting, and useful for understanding how eviction affects different communities.
 
-### Specialized guidance
+## 4. Current Tools and Workflow
 
-- EPWR has a sheriff-calls workflow for distinguishing landlord notices, LTB orders, actual sheriff paperwork, and other situations.
-- Referral information and playbooks exist but are separate from the case-management workflow.
-- EPWR peer workers are not legal representatives and cannot provide legal advice.
+The current workflow appears to span:
+
+- shared email inbox
+- VOIP.ms voicemail transcription emails
+- intake form in Google Docs that is filled out by the social worker
+- centralized workbook tabs including `Incoming`, monthly `Contact Tracking`, `Waitlist`, `Ongoing cases`, `Closed Cases`, `Tenant Organizing`, and `VM Archive`
+- calendar for hearing dates and room booking
+- folders and naming conventions for case IDs
+- intake scripts, question-positioning guidance, and specialized playbooks
+
+### Current-state workflow draft
+
+1. A client, social worker, od sent to the shared inbox.
+3. Staff review the inbox and confirm whether the person is already a current case.
+4. New or unresolved items are manually added to `Incoming`.
+5. Staff call or email back using the intake script and record notes.
+6. Once captured elsewhere, the item is removed from `Incoming`.
+7. Short-term support, early follow-up, and contacts that do not become longer-term cases are tracked in the current month's `Contact Tracking` tab.
+8. Contacts that appear to need longer-term support move to `Waitlist`.
+9. Waitlist cases move to `Ongoing cases` when they become active, or to `Closed Cases` if they resolve first.
+10. Ongoing cases move to `Closed Cases` when active support ends.
+11. Hearing dates are tracked in both the workbook and the EPWR calendar.
+
+Product interpretation: the spreadsheet tabs are a workaround for case-state management. The new product should preserve the useful workflow distinctions while replacing tab movement with one underlying record, explicit lifecycle stages, and filtered views.
 
 ## 5. Main Pain Points
 
 ### Operational pain points
 
-- Heavy copy/paste between the inbox, intake form, workbook, folders, and calendar
-- Manual movement of records between spreadsheet tabs
-- Mixed-purpose shared inbox that adds triage overhead
-- No clearly documented routing process for messages related to an existing case
-- Hearing coordination and capacity tracking spread across tools
-- Scripts and playbooks separated from the case-management workflow
+- Heavy copy/paste between inbox, forms, spreadsheets, and calendar
+- Many status transitions are manual and depend on moving records between spreadsheet tabs
+- Important context may live in email subject tags, folder names, or notes rather than structured fields
+- Intake scripts and checklists exist, but the process is still manually executed and spread across tools
+- Capacity and urgency are tracked manually
+- The inbox contains mixed content, which adds triage overhead
+- Specialized workflows such as sheriff calls depend on playbook knowledge that is not built into the case-management system
 
 ### Data pain points
 
-- Intake questions are partly standardized, but answers are often stored as free text or inconsistent shorthand.
-- Household composition can collapse adult tenants, adult occupants, children/dependents by age range, pets, and access needs into one loosely structured field.
-- The spreadsheets do not clearly model the distinction between clients, tenants, occupants, household members, and the primary contact.
-- Third-party callers and referring organizations are not represented consistently.
-- Blank accessibility or consent fields do not clearly mean no, unknown, declined, not asked, or missing.
-- Outcomes, referrals, barriers, hearing information, and closing information are not consistently structured.
+- Some fields are optional or inconsistently filled
+- Free-text notes hold important information that is hard to report on later
+- Intake questions are partly standardized, but some answers are still represented as free text or inconsistent shorthand
+- Household composition is a key example: staff may need to know adult tenants, adult occupants, children or dependents by age range, pets, and access needs, but the current field can collapse those details into one loosely structured note
+- Accessibility needs are asked about, but may not be captured consistently in structured fields across all records
+- Hearing date is critical but may not be represented consistently across tools
+- Outcomes are free text, making aggregate reporting difficult
+- Consent, de-identification, and demographic reporting rules need to be represented clearly in the tool
 
-### Reporting and management pain points
+### Product/reporting pain points
 
-- Difficult to see the full client and case history in one place
-- Difficult to measure response time, repeated follow-up, and process obstacles
-- Difficult to summarize caseload, capacity, referrals, outcomes, and lifecycle transitions
-- Difficult to produce reliable funding and impact reports without manual reconciliation
+- Hard to see where clients get stuck in the process
+- Hard to measure response time, volume, or workload by case stage
+- Hard to quantify common barriers or service patterns
+- Hard to use current data for funding and performance reporting
 
 ## 6. Users and Roles
 
 Working assumptions:
 
-- intake workers or staff reviewing voicemail and email
-- social workers supporting longer-term clients
-- organizers coordinating hearings and rooms
-- managers or leads monitoring capacity and workload
-- third-party callers and referring organizations
-- funders or reporting audiences receiving aggregate information
+- Intake workers or staff reviewing voicemail and email
+- Case workers supporting longer-term clients
+- Organizers coordinating hearings and rooms
+- Managers or leads monitoring capacity and workload
+- Funders or reporting audiences who need aggregate statistics
 
-## 7. Product Principles
+## 7. Key Entities To Model (ROUGH DRAFT)
 
-- Preserve the distinction between assessment, short-term support, waiting for capacity, and active longer-term case work.
-- Replace spreadsheet tab movement with explicit lifecycle stages and filtered views.
-- Keep the complete history of a client and their support episodes connected.
-- Allow incoming communications to be linked to an existing client or case without creating a duplicate intake.
-- Separate the caller/referrer from the person receiving support.
-- Keep intake lightweight and defer information until it becomes necessary.
-- Combine structured data needed for workflow and reporting with readable narrative notes.
-- Make consent status, source, and purpose visible.
-- Preserve optional and trauma-informed wording for sensitive questions.
-- Support playbooks without implying that EPWR provides legal advice.
-- Make data export and offboarding possible.
+A useful next step is to organize the workflow around a few core entities.
 
-## 8. Proposed Product Lifecycle
+### Contact
 
-This is a first-pass lifecycle for validation with EPWR:
+Any inbound or outbound interaction.
+
+Suggested fields:
+
+- contact date/time
+- contact method
+- source
+- contact name (if calling on behalf of someone)
+- client name (individual receiving assistance)
+- phone
+- email
+- transcript or message summary
+- initial point of contact
+- verbal consent status
+- email consent status
+- callback status
+
+### Client / household
+
+The person or household receiving support.
+
+Suggested fields:
+
+- primary contact
+- city
+- address
+- pronouns
+- access needs
+- household summary
+- adult tenants
+- adult occupants
+- children/dependents by age range
+- pets
+- income information
+
+### Case
+
+The main record used to track support over time.
+
+Suggested fields:
+
+- case ID
+- stage
+- assigned worker
+- date opened
+- date closed
+- urgency
+- hearing date
+- notice type
+- order type
+- RTA tenancy context
+- sheriff involvement status
+- landlord name
+- case summary
+
+### Activity / note
+
+Every follow-up, action, or update attached to a case.
+
+Suggested fields:
+
+- date
+- staff member
+- activity type
+- summary
+- next step
+- next follow-up date
+
+### Outcome
+
+A structured record of how the case ended.
+
+Suggested fields:
+
+- outcome category
+- date closed
+- reason closed
+- referral made
+- unresolved barriers
+
+### Playbook / guided workflow
+
+Reusable decision support for common case patterns.
+
+Suggested fields:
+
+- playbook type
+- triggering condition
+- key decision points
+- recommended prompts
+- referral options
+- required disclaimers or consent reminders
+
+## 8. Draft Case Lifecycle
+
+This is a first-pass lifecycle that can be tested with EPWR.
 
 1. New intake
-2. Assessment / needs triage
-3. Waiting for client or third-party follow-up
+2. Needs triage
+3. Waiting for client follow-up
 4. Short-term support
-5. Waiting for longer-term support / capacity
+5. Waitlist
 6. Active case
-7. Monitoring
+7. Hearing coordination
 8. Closed
 9. Out of scope / referred elsewhere
 
-Hearing coordination, sheriff-related support, referrals, and tenant organizing may be better represented as case attributes, tasks, or guided workflows rather than universal lifecycle stages.
+This lifecycle is important because it creates the foundation for both workflow automation and reporting. The new product should not simply recreate `Incoming`, `Contact Tracking`, `Waitlist`, and `Ongoing cases` as disconnected storage areas. Those should become views over records with explicit stage/status fields.
+
+Some case types may also need guided branches rather than a single linear path. Sheriff-related calls are the clearest example: staff need to determine whether the tenant has an LTB notice, an LTB order, an actual sheriff order, a landlord letter, or a non-RTA situation before choosing the next steps.
 
 ## 9. Product Opportunities
 
-### Likely core capabilities
+### Core workflow improvements
 
-- Convert an inbound email or voicemail into a draft intake without retyping it.
-- Link an incoming communication to an existing client or case.
-- Keep contacts, notes, status, tasks, referrals, and case history in one interface.
-- Make lifecycle stages and transition history explicit.
-- Support assessment, short-term support, capacity waitlisting, and active cases.
-- Assign a longer-term case directly when capacity exists.
-- Distinguish caller/referrer, client, household members, and primary contact.
-- Provide guided intake based on EPWR's existing scripts.
-- Track hearing dates, follow-ups, consent, referrals, and outcomes.
-- Preserve readable household summaries while capturing structured details where useful.
-- Produce basic operational, outcome, and funding reports.
+- Convert inbound email or voicemail into an intake record without copy/paste
+- Keep intake, notes, status, and case history in one interface
+- Provide guided intake based on EPWR's existing script and question-positioning guidance
+- Make stage changes explicit and trackable
+- Generate a case ID automatically
+- Show all contacts and notes in a single timeline
+- Preserve a readable household summary while capturing structured household details when needed
+- Add playbook support for specialized workflows such as sheriff calls
 
-### Possible later capabilities
+### Automation opportunities
 
-- Gmail and Google Calendar integration
-- automated parsing of voicemail emails
-- automated reminders and task lists
-- suggested referral options based on case context
-- guided sheriff-call workflow and other playbooks
-- advanced analytics and complex reporting
-- partner portal features
+- Parse voicemail emails into draft intake records
+- Flag inbox items that still need conversion into intake
+- Remind staff about overdue follow-ups
+- Surface upcoming hearing dates
+- Trigger task lists based on case type or notice type
+- Pre-fill repeated information when a client returns
+- Suggest relevant referral options based on household type, urgency, and case context
 
-## 10. Reporting Opportunities
+### Reporting options
 
 - Intake volume by source
 - Response time from intake to first follow-up
-- Number of contacts and clients by lifecycle stage
-- Short-term versus longer-term support volume
-- Waitlist size and time waiting for capacity
-- Caseload and complex-case load by worker
-- Cases with upcoming hearing dates
+- Number of clients by stage
+- Number of cases with hearing dates
 - Common notice types
-- Referrals made and referral outcomes
+- Common barriers or obstacles
 - Outcomes by type
-- Common barriers and process obstacles
-- Household composition trends using appropriate de-identified data
+- Caseload by worker
+- Household composition trends using de-identified, structured data
+- Referrals made by type
+- Process barriers such as repeated follow-up or unresolved document/access issues
 
-## 11. Known Product Direction
+## 10. Risks and Constraints
 
-The following points have been clarified:
+These need validation early because they affect product scope and tooling choices.
 
-- The current spreadsheets are the source of truth.
-- The intake form can be replaced.
-- Gmail and Google Calendar integration would be useful but is not required for MVP.
-- EPWR wants the new workflow to be as easy as possible and appears open to substantial workflow changes.
-- The future product needs an explicit assessment/triage stage that serves the useful purpose currently handled by `Contact Tracking`.
-- Longer-term cases should be assignable directly from assessment when capacity exists, or placed into a capacity waitlist when it does not.
-- The system needs an export/offboarding path.
+- Privacy and confidentiality requirements
+- Consent handling
+- De-identification of demographic data used for reporting
+- Storage of sensitive housing and legal information
+- Avoiding product flows that imply EPWR is providing legal advice
+- Preserving trauma-informed and optional wording for sensitive intake questions
+- Shared inbox access and integration constraints
+- Dependence on Google Workspace
+- Whether EPWR needs multi-user permissions
+- Whether aggregate reporting needs to be exportable for funders
+- Whether the team can realistically maintain a custom-built tool
 
-## 12. Risks and Constraints
+## 11. Open Questions For Discovery
 
-- privacy and confidentiality requirements
-- consent requirements, especially for third-party callers
-- de-identification of demographic data used for reporting
-- storage of sensitive housing, legal, health, and accessibility information
-- avoiding product flows that imply EPWR is providing legal advice
-- preserving optional and trauma-informed intake wording
-- shared inbox and Google Workspace integration constraints
-- multi-user permissions and access control
-- data export and offboarding requirements
-- long-term maintenance capacity
-- risk of over-structuring intake and increasing staff workload
+### Workflow questions
 
-## 13. Suggested MVP
+- Which intake script questions are mandatory, optional, or context-dependent?
+- Which fields are truly required at first contact, and which should be deferred until longer-term support is likely?
+- What are the rules for moving someone from short-term support to waitlist to active case work?
+- What counts as a closed case?
+- How are repeat clients identified today?
+- What is the expected response-time standard?
+- Does EPWR contact partner organizations directly on behalf of clients, or mainly refer out?
+- Which current spreadsheet tab movements are true lifecycle changes, and which are just spreadsheet maintenance?
 
-### Working MVP definition
+### Data questions
 
-An internal EPWR tool that lets staff capture and route incoming contacts, connect communications to clients and cases, manage assessment, short-term support, capacity waitlisting, and longer-term cases from one interface, and track notes, tasks, key dates, consent, referrals, outcomes, and basic reports without manual spreadsheet reconciliation.
+- What reporting fields does EPWR need for funding today?
+- Which free-text fields could be turned into structured categories?
+- How should household composition be represented so it captures tenants, occupants, dependents, age ranges, pets, and access needs without overburdening intake?
+- How should accessibility needs be captured safely and usefully?
+- What outcome categories would actually be meaningful?
+- Which sheriff-call decision points should be structured fields versus playbook guidance?
+- What data must never be collected or should only be collected later?
 
-### Suggested MVP focus
+### Tooling questions
+
+- Is the goal to replace spreadsheets entirely, or keep them as exports/backups?
+   - Need ability to offboard
+- Does the team need Gmail/Google Calendar integration?
+   - Would be nice but not MVP
+- Can the intake form be replaced, or must it stay in Google Workspace?
+   - Yes it can be
+- Is there already a source of truth for client records?
+   - Currently it's the spreadsheets
+
+### Organizational questions
+
+- Who will maintain playbooks and field definitions?
+- What is the maximum acceptable change to current staff workflow?
+   - expressed a desire to just make it as easy as possible so seems like its okay to change it dramatically.
+- What would make this project feel successful after 3 months?
+   - reducing copying and pasting
+   - reducing existing failure points
+   - making stges that clients move through more clear (e.g. not using contact tracking as an implicit short term storage)
+
+## 12. Recommended Product Management Steps
+
+### Step 1: Clean up the discovery material
+
+Turn raw notes into four clearly separated sections:
+
+- confirmed observations
+- inferred workflow
+- pain points
+- open questions
+
+This prevents assumptions from getting mixed with facts.
+
+### Step 2: Build a current-state workflow map
+
+Create a single visual or table showing:
+
+- intake source
+- who handles it
+- where data is entered
+- decisions made
+- where the record moves next
+
+Do this before discussing features in detail.
+
+### Step 3: Define the data model
+
+List the core records that need to exist:
+
+- contacts
+- clients or households
+- cases
+- activities or notes
+- outcomes
+
+Then define which fields are:
+
+- required at intake
+- optional
+- collected later
+- only needed for reporting
+
+### Step 4: Standardize lifecycle definitions
+
+Agree on exact meanings for:
+
+- new intake
+- needs follow-up
+- short-term support
+- waitlist
+- active case
+- closed
+- out of scope
+
+Use current spreadsheet tabs as evidence, but avoid copying hacky tab names into the product model. If lifecycle definitions are not stable, the tool will be confusing and the reporting will be weak.
+
+### Step 5: Identify MVP vs later-phase features
+
+Suggested MVP focus:
 
 - intake capture
-- link new communications to existing clients/cases
-- assessment and lifecycle-stage management
-- short-term support tracking
-- capacity waitlist and worker assignment
-- active case management
-- notes and activity timeline
-- follow-up and hearing-date tracking
-- third-party caller/referral representation
-- consent tracking
-- basic structured outcomes and reporting
-- data export
+- case record creation
+- status/stage management
+- notes timeline
+- hearing date tracking
+- structured household composition and consent fields
+- guided intake prompts based on the existing script
+- simple dashboard/reporting
 
-### Likely later-phase work
+Defer for later unless clearly needed:
 
 - advanced automation
-- Gmail and Google Calendar integration
 - partner portal features
 - complex analytics
-- full playbook engine
+- full playbook engine, while possibly including a lightweight sheriff-call checklist in MVP if urgency requires it
 
-### Working success criteria
+### Step 6: Validate with staff using scenarios
 
-- fewer copy/paste steps and fewer places where the same information is entered
-- fewer existing workflow failure points
-- staff can find the full history of a client and support episode in one place
-- incoming communications can be connected to existing cases without duplicate intake
-- assessment, short-term, waitlist, and active-case stages are visible and consistently understood
-- third-party callers and referrals are represented clearly
-- EPWR can generate useful aggregate statistics from structured data
-- data can be exported if EPWR later changes systems
+Walk through 3 to 5 real examples:
 
-## 14. Recommended Product Management Steps
+- simple one-time contact
+- client needing follow-up but not long-term support
+- ongoing eviction case with hearing
+- repeat client
+- bulk building intake
 
-1. Validate the current-state workflow using real short-term, waitlist, ongoing, returning-client, third-party-caller, and bulk-intake examples.
-2. Agree on product lifecycle stages and transition criteria without relying on spreadsheet tab names.
-3. Define the MVP workflow before finalizing the data model.
-4. Create a data dictionary that distinguishes required, optional, deferred, unknown, declined, and reporting-only information.
-5. Confirm reporting and funding metrics.
-6. Convert the validated workflow and requirements into a prioritized product backlog.
-7. Evaluate build options based on privacy, maintainability, timeline, budget, and EPWR's internal capacity.
+Use these to test whether the proposed workflow actually fits reality.
 
-## Appendix A: Important Evidence and Uncertainties
+### Step 7: Convert discovery into a product backlog
 
-This appendix preserves details that are important for decision-making but can make the main brief harder to scan.
+Write user stories such as:
 
-### Evidence labels
+- As an intake worker, I want to turn an email into an intake record without retyping information.
+- As a case worker, I want to see every contact and note for a client in one place.
+- As a coordinator, I want upcoming hearing dates surfaced automatically.
+- As a manager, I want to see caseload and outcomes without manually combining spreadsheets.
 
-- **Documented:** explicitly stated in an EPWR resource
-- **Observed:** seen during workflow observation or in the de-identified workbook
-- **Clarified:** confirmed through follow-up discussion
-- **Interpretation:** a reasonable explanation that still needs validation
-- **Proposed:** a recommendation for the future product
-- **Unknown:** an important question that the available materials do not answer
+### Step 8: Decide build strategy
 
-### Confirmed or clarified workflow evidence
+Before solutioning too far, decide whether the best path is:
 
-- **Clarified:** For a new contact, staff call back and complete an intake form before the contact moves into `Contact Tracking`.
-- **Clarified:** New contacts move from `Incoming` to `Contact Tracking` after intake information is gathered.
-- **Clarified:** `Contact Tracking` is both the assessment stage and the location for short-term support.
-- **Clarified:** Longer-term support moves directly to `Ongoing cases` when capacity is available.
-- **Clarified:** Longer-term support moves to `Waitlist` when capacity is unavailable.
-- **Documented:** A waitlisted case that resolves before becoming ongoing moves to `Closed Cases`.
-- **Documented:** Hearing dates are recorded in both the workbook and the EPWR calendar.
+- extending Google Workspace with scripts and forms
+- using a lightweight no-code or low-code case-management system
+- building a custom web app
 
-### Important uncertainties
+That choice should depend on privacy, maintainability, timeline, budget, and internal capacity.
 
-- What exactly counts as a current case when staff review a new message?
-- How is a new message related to an existing short-term contact, waitlist case, or active case routed?
-- Are records moved, copied, deleted, or recreated when their spreadsheet location changes?
-- What criteria determine that support should become long-term?
-- What concludes short-term support, and how is it retained for reporting?
-- What exactly qualifies a case as closed?
-- How should monitoring differ from an active or closed case?
-- Is tenant organizing a separate workflow, a case type, or both?
+## 13. Suggested MVP Definition
 
-## Appendix B: Open Discovery Questions
+Working MVP:
 
-This question set has not yet been reviewed by Jess.
+An internal EPWR tool that lets staff create and manage intakes and cases from one interface, track status and notes over time, store key dates and assignments, and produce basic operational and funding reports without manual spreadsheet reconciliation.
 
-### Workflow and lifecycle
+### MVP success criteria
 
-- How should a message related to an existing short-term contact, waitlist case, or active case be routed?
-- What criteria determine during assessment that a contact requires longer-term support?
-- Beyond available capacity and worker assignment, are there other requirements for opening an active case?
-- What concludes a short-term contact, and how should it be retained for reporting?
-- What exactly qualifies a case as closed?
-- How should monitoring differ from an active or closed case?
-- How should repeat clients and multiple support episodes be represented?
-- How do bulk/building-level tenant-organizing matters differ from individual cases?
+- Fewer copy/paste steps
+- Fewer places where the same data is entered
+- Staff can find a full case history in one place
+- Intake-to-case transitions are visible and consistent
+- EPWR can generate basic aggregate statistics from structured data
 
-### Third-party callers and consent
+## 14. Suggested Next Deliverables
 
-- What can EPWR record or discuss before speaking directly with the tenant?
-- How should tenant consent to communicate with a social worker or other third party be obtained and recorded?
-- Can a third party be the primary contact?
-- Which updates, if any, can a third party receive?
-- How should referrals into EPWR differ from callers acting as ongoing representatives or supports?
+1. Current-state workflow map
+2. Data dictionary for fields and definitions
+3. Open questions list for next stakeholder interview
+4. MVP requirements document
+5. Initial backlog with priorities
 
-### Intake and data
+## 15. Sample Agenda For Next EPWR Session
 
-- Which intake questions are mandatory, optional, or context-dependent?
-- Which information should be deferred until longer-term support is likely?
-- How should household composition be structured without overburdening intake?
-- How should blank, unknown, declined, and not-yet-asked values be distinguished?
-- Which free-text fields should become structured categories?
-- What data should never be collected or should only be collected later?
+1. Validate the current-state workflow
+2. Review the proposed case stages
+3. Confirm required data fields at intake and later stages
+4. Review 3 to 5 real case examples
+5. Confirm reporting and funding metrics
+6. Identify privacy and tooling constraints
+7. Decide what belongs in MVP
 
-### Reporting
+## 16. Notes Needing Validation
 
-- What statistics does EPWR currently report to funders?
-- What outcomes and barriers would be meaningful to standardize?
-- Which demographic breakdowns are useful and appropriate?
-- How should referrals and referral outcomes be measured?
-- How should repeated contact, response time, and back-and-forth be measured?
+These appeared important in observation but should be confirmed explicitly:
 
-### Playbooks and service delivery
+- which current tab transitions represent actual workflow state changes
+- how hearing scheduling and room booking currently work end to end
+- whether “priority” should exist if hearing date already determines urgency
+- whether accessibility information should be required, optional, or deferred
+- how consent is captured and stored
+- how bulk intakes differ structurally from normal cases
+- whether out-of-scope contacts need the same level of recordkeeping
+- how EPWR wants to categorize outcomes for reporting
+- which household composition details should be structured versus left as a summary note
+- how much of the sheriff-calls workflow should be embedded in the product
 
-- Which parts of the sheriff-calls workflow should become structured prompts or tasks?
-- Which guidance should remain reference material?
-- Who will maintain playbooks, referral information, and field definitions?
-- How does hearing scheduling and room booking work end to end?
+## 17. Short Recommendation
 
-## Appendix C: Provisional Data-Model Inspiration
-
-This section is included for inspiration only. It should not drive product decisions until the workflow has been validated.
-
-### Contact / interaction
-
-Any inbound or outbound communication, potentially linked to an existing client or case.
-
-Possible fields:
-
-- date/time, direction, method, and source
-- caller/referrer
-- linked client or case
-- transcript or summary
-- staff member
-- contact attempt/result
-- next follow-up date
-
-### Person and household
-
-Possible roles:
-
-- client/tenant
-- primary contact
-- occupant
-- dependent
-- third-party caller
-- social worker or support worker
-- landlord/property manager
-
-Possible household details:
-
-- readable household summary
-- adult tenants and adult occupants
-- children/dependents by age range
-- pets
-- access/accommodation needs
-- address and housing type
-
-### Case / support episode
-
-A period of support connected to a client or household. A returning client may have multiple support episodes over time.
-
-Possible fields:
-
-- case ID and lifecycle stage
-- support type
-- assigned worker
-- dates opened and closed
-- notice, order, and hearing information
-- urgency indicators
-- landlord/property manager
-- linked contacts, people, tasks, referrals, and outcomes
-
-### Consent, referrals, and outcomes
-
-Possible consent details:
-
-- type, purpose, status, date, method, and who provided it
-- consent to communicate with a third party
-
-Possible referral details:
-
-- referred by, referred to, reason, consent, date, and outcome
-
-Possible closure details:
-
-- outcome category, closing reason, closing summary, date closed, and unresolved barriers
+Do not jump straight into designing screens or picking a tech stack yet. First, stabilize the workflow, lifecycle stages, required fields, reporting goals, and playbook needs. The new product should preserve EPWR's real operating logic while replacing spreadsheet-era workarounds with explicit statuses, structured fields, and workflow views.
