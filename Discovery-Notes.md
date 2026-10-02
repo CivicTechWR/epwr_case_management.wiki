@@ -55,6 +55,7 @@ EPWR wants a tool that:
 - **Clarified:** New contacts move from `Incoming` to `Contact Tracking` after staff make contact and gather intake information.
 - **Clarified:** `Contact Tracking` is the assessment and short-term-support stage. While a contact is there, staff determine whether their support will remain short-term or become a longer-term case.
 - **Clarified:** Longer-term cases move from `Contact Tracking` to `Waitlist` when there is no capacity, or directly to `Ongoing cases` when there is capacity and the case is assigned to a social worker.
+- **Clarified:** Sometimes a case is simply closed because the person no longer needs help or has been evicted.
 - **Clarified:** These tab names and record movements are spreadsheet workarounds. The future product should represent the underlying workflow clearly rather than reproduce them literally.
 
 ### Centralized intake instructions
